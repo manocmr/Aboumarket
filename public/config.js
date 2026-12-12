@@ -6,7 +6,7 @@ window.CONFIG = {
   SUPABASE_URL: "https://idjegtnouynguebjnrma.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_UIH3Oac1rgptOl8ErhnYUQ_30G2geBr",   // clé "anon public" uniquement. JAMAIS la clé service_role.
 
-  shopName: "Abou Shop",
+  shopName: "Abou Market",
   currency: "MRU",
   bankilyNumber: "36 87 01 73",     // numéro Bankily du vendeur
   whatsapp: "22236870173",           // format international, sans + ni espaces
