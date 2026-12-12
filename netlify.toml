@@ -1,0 +1,4 @@
+# Netlify : le site est dans le dossier "public" (pas de compilation)
+[build]
+  publish = "public"
+  command = ""
