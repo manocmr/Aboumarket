@@ -71,6 +71,8 @@
 .stars .e{color:#dcdbd5}
 .rate{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);text-decoration:none}
 .low{font-size:12px;font-weight:500;color:#8a4b08}
+.more{align-self:flex-start;font-size:13px;font-weight:500;color:var(--accent);text-decoration:underline;text-underline-offset:3px;padding:6px 0 0}
+.card-link,.card h3 a{cursor:pointer}
 .stock{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
 .stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
 .stock.lo{color:#8a4b08}.stock.lo::before{background:#e08a00}
@@ -422,6 +424,7 @@ function renderGrid(){
         ${p.rating_count ? `<span class="rate">${stars(p.rating_avg, 13)}<span>(${esc(p.rating_count)})</span></span>` : ''}
         ${isLow(p) ? `<span class="low">${tt('lowStock', { n: p.stock })}</span>` : ''}
         <div class="price">${money(p.price)}</div>
+        <a class="more" href="#p-${id}" data-open>${tt('seeDetailsReviews')}</a>
       </div>
       <button class="add" type="button" data-id="${id}" ${out ? 'disabled' : ''}>${out ? `<span>${tt('soldOut')}</span>` : `${ic('plus', 18, 2.6)}<span>${tt('addToCart')}</span>`}</button>
     </article>`; }).join('') : `<div class="none">${tt('noProducts')}</div>`;
@@ -664,7 +667,8 @@ function renderReviews(){
     html += `<div class="rv-sum"><div class="rv-avg"><b>${esc(avgTxt(p.rating_avg))}</b>${stars(p.rating_avg, 15)}<span>${tt('reviewsN', { n })}</span></div>
       ${full ? `<div class="bars" aria-hidden="true">${[5, 4, 3, 2, 1].map(s => { const c = list.filter(x => x.rating === s).length; return `<div class="bar"><span>${s}</span><i><b style="width:${Math.round(c / n * 100)}%"></b></i><span>${c}</span></div>`; }).join('')}</div>` : '<div></div>'}</div>`;
   }
-  if (done) html += `<div class="rv-done">${tt('alreadyReviewed')}</div>`;
+  if (r.st === 'error') {}                                   // avis indisponibles : pas de formulaire
+  else if (done) html += `<div class="rv-done">${tt('alreadyReviewed')}</div>`;
   else if (!rvOpen) html += `<button class="btn ghost block" type="button" id="rvWrite">${tt('writeReview')}</button>`;
   else html += reviewForm();
   if (r.st === 'loading') html += `<div class="skel" style="height:70px;margin-top:16px" aria-hidden="true"></div>`;

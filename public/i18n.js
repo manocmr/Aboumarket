@@ -73,6 +73,7 @@
       nInCart: '{n} dans votre panier', qty: 'Quantité',
       stockChanged: "Un article vient d'être acheté par un autre client : il n'en reste plus assez. Votre panier a été ajusté, vérifiez-le puis commandez.",
       // avis
+      seeDetailsReviews: 'Détails et avis ›',
       reviews: 'Avis clients', reviewsN: plurielFr('{n} avis', '{n} avis'), ratingAria: 'Note : {n} sur 5',
       noReviews: 'Aucun avis pour le moment. Soyez le premier à donner le vôtre !',
       reviewsLoadError: 'Impossible de charger les avis.',
@@ -188,6 +189,7 @@
       nInCart: '{n} في سلتكم', qty: 'الكمية',
       stockChanged: 'اشترى زبون آخر هذا المنتج للتو ولم تعد الكمية كافية. تم تعديل سلتكم، راجعوها ثم أكدوا الطلب.',
       // الآراء
+      seeDetailsReviews: 'التفاصيل والآراء ‹',
       reviews: 'آراء الزبائن', reviewsN: plurielAr('رأي واحد', 'رأيان', '{n} آراء', '{n} رأيًا'), ratingAria: 'التقييم: {n} من 5',
       noReviews: 'لا توجد آراء بعد. كونوا أول من يقيّم هذا المنتج!',
       reviewsLoadError: 'تعذر تحميل الآراء.',
