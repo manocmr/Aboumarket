@@ -50,16 +50,31 @@
 .card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:box-shadow .2s}
 @media (hover:hover){.card:hover{box-shadow:0 6px 20px rgba(0,0,0,.07)}}
 .card .pic{border-radius:0}
+.card-link{display:block;text-decoration:none;color:inherit}
+.pic.out img,.pic.out>span:first-child{filter:grayscale(1);opacity:.55}
 .incart{position:absolute;top:8px;inset-inline-start:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:500;padding:3px 8px;border-radius:999px}
-.card-body{padding:12px 12px 0;display:flex;flex-direction:column;gap:2px;flex:1}
+.sold{position:absolute;top:8px;inset-inline-end:8px;background:#fff;color:var(--danger);font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.card-body{padding:12px 12px 0;display:flex;flex-direction:column;gap:3px;flex:1}
 .cat{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .card h3{font-size:14px;font-weight:400;overflow-wrap:anywhere}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
 .card .d{display:none}
 .price{font-weight:600;font-size:15px;margin-top:auto;padding-top:4px}
 .add{margin:12px;min-height:42px;border:1px solid var(--line);border-radius:var(--r);background:#fff;font-weight:500;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 8px}
 .add:hover{border-color:var(--ink)}
 .add.done{background:var(--accent);border-color:var(--accent);color:#fff}
+.add:disabled{background:var(--subtle);color:var(--muted);border-color:var(--line);cursor:not-allowed}
 .add svg{display:none}
+/* Étoiles et stock */
+.stars{display:inline-flex;gap:1px;color:#e3a008;vertical-align:middle}
+.stars .e{color:#dcdbd5}
+.rate{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);text-decoration:none}
+.low{font-size:12px;font-weight:500;color:#8a4b08}
+.stock{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500}
+.stock::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.stock.lo{color:#8a4b08}.stock.lo::before{background:#e08a00}
+.stock.out{color:var(--danger)}.stock.out::before{background:var(--danger)}
 @media (max-width:400px){.card-body{padding:10px 10px 0}.add{margin:10px}}
 .perks{background:var(--dark);color:#fff}
 .perks .trust{list-style:none;margin:0 auto;max-width:1120px;padding:48px 16px;display:grid;grid-template-columns:1fr;gap:32px;text-align:center}
@@ -71,15 +86,20 @@
 .none{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted)}
 .none .btn{margin-top:12px}
 .skel-card .skel:first-child{aspect-ratio:1}
-.foot{background:var(--dark);border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:14px;padding:20px 16px calc(92px + env(safe-area-inset-bottom));text-align:center}
+.foot{background:var(--dark);border-top:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.7);font-size:14px;padding:20px 16px calc(96px + env(safe-area-inset-bottom));text-align:center}
 .foot-in{max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px}
 .foot .fname{color:#fff;font-weight:500}
 .foot a{color:#fff}
-@media (min-width:768px){.foot{padding-bottom:20px}}
-.cart-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;padding:8px 16px;border:0;border-radius:var(--r);background:var(--ink);color:#fff;font-weight:500;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
-.cart-bar .l{display:flex;align-items:center;gap:10px}
-.cart-bar .amt{font-weight:600;white-space:nowrap}
-@media (min-width:768px){.cart-bar{display:none!important}}
+/* Panier flottant : toujours à portée du pouce */
+.cart-fab{position:fixed;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;display:flex;align-items:center;justify-content:space-between;gap:14px;height:58px;min-width:58px;padding:0 6px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:500;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.cart-fab .l{display:flex;align-items:center;gap:8px}
+.cart-fab .fi{position:relative;width:46px;height:46px;display:grid;place-items:center}
+.cart-fab .badge{top:4px;inset-inline-end:2px;box-shadow:0 0 0 2px var(--ink)}
+.cart-fab .amt{font-weight:600;white-space:nowrap}
+.cart-fab.full{padding-inline-end:22px}
+@media (max-width:767px){.cart-fab.full{inset-inline-start:12px;inset-inline-end:12px;border-radius:14px}}
+.bump{animation:bump .35s ease}
+@keyframes bump{50%{transform:scale(1.3)}}
 .veil{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 .veil.on{opacity:1;pointer-events:auto}
 .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(440px,100%);background:#fff;z-index:40;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s;display:flex;flex-direction:column;box-shadow:0 0 40px rgba(0,0,0,.15)}
@@ -138,6 +158,66 @@
 .copy.ok{background:var(--accent);border-color:var(--accent);color:#fff}
 .refline{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted)}
 .refline b{color:var(--ink);white-space:nowrap}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.notice{background:#fff4e5;color:#8a4b08;border-radius:var(--r);padding:10px 14px;font-size:14px;margin-top:12px}
+
+/* Fiche produit : panneau du bas sur téléphone, fenêtre au centre sur ordinateur */
+.sheet{position:fixed;z-index:40;left:0;right:0;bottom:0;top:max(16px,env(safe-area-inset-top));background:#fff;border-radius:18px 18px 0 0;display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .28s ease,opacity .2s,visibility .28s;box-shadow:0 -10px 40px rgba(0,0,0,.15)}
+.sheet.on{transform:none;visibility:visible}
+@media (min-width:860px){
+  .sheet{top:50%;left:50%;right:auto;bottom:auto;width:min(980px,calc(100% - 48px));max-height:88vh;border-radius:18px;opacity:0;transform:translate(-50%,-46%)}
+  .sheet.on{opacity:1;transform:translate(-50%,-50%)}
+}
+.s-head{position:relative;display:flex;justify-content:flex-end;padding:8px 8px 0;flex:none}
+.grab{position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:var(--line)}
+@media (min-width:860px){.grab{display:none}}
+.s-body{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 20px 24px}
+.s-foot{flex:none;display:flex;flex-direction:column;gap:8px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff;border-radius:0 0 18px 18px}
+.s-row{display:flex;gap:10px;align-items:stretch}
+.s-row .qty{flex:none}
+.s-row .qty button{height:46px;width:44px}
+.s-row .btn{flex:1}
+.s-note{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.linkbtn{border:0;background:none;padding:4px 0;font-weight:600;color:var(--accent);text-decoration:underline;font-size:14px}
+.pd{display:grid;gap:18px}
+.pd .pic{font-size:72px;border-radius:12px;max-height:62vh}
+.pd-info{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pd-info h2{font-size:22px;overflow-wrap:anywhere}
+.pd-price{font-size:24px;font-weight:600}
+.pd-desc{color:#3f3f3a;white-space:pre-line;overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:12px}
+.rate.big{font-size:14px}
+@media (min-width:860px){.pd{grid-template-columns:1fr 1fr;gap:32px;align-items:start}.pd .pic{position:sticky;top:0}}
+
+/* Avis */
+.rv{margin-top:28px;border-top:1px solid var(--line);padding-top:22px}
+.rv h3{font-size:18px;margin-bottom:14px}
+.rv-sum{max-width:520px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:16px}
+.rv-avg{text-align:center}
+.rv-avg b{display:block;font-size:40px;font-weight:600;line-height:1.1}
+.rv-avg>span:last-child{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+.bars{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:14px 1fr 24px;gap:8px;align-items:center}
+.bar i{display:block;height:7px;border-radius:4px;background:var(--subtle);overflow:hidden}
+.bar i b{display:block;height:100%;background:#e3a008;border-radius:4px}
+.rv-list{list-style:none;margin:16px 0 0;padding:0}
+.rv-item{padding:14px 0;border-top:1px solid var(--line)}
+.rv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rv-who{font-weight:600;font-size:15px;overflow-wrap:anywhere}
+.rv-date{font-size:13px;color:var(--muted)}
+.rv-item p{margin-top:6px;white-space:pre-line;overflow-wrap:anywhere}
+.rv-reply{margin-top:10px;background:var(--subtle);border-radius:var(--r);padding:10px 12px;font-size:14px}
+.rv-reply strong{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.rv-form{border:1px solid var(--line);border-radius:12px;padding:4px 16px 16px;margin-top:8px}
+.rv-form fieldset{border:0;margin:0;padding:0;min-width:0}
+.rv-form legend{padding:0}
+.pick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pick-stars{display:flex}
+.pick-stars label{width:44px;height:44px;display:grid;place-items:center;color:#dcdbd5;cursor:pointer;border-radius:8px}
+.pick-stars label.on{color:#e3a008}
+.pick-stars input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-2px}
+.pick-txt{font-size:14px;font-weight:500;color:var(--muted)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.rv-done{background:var(--accent-soft);color:var(--accent);border-radius:var(--r);padding:12px 14px;font-size:14px;font-weight:500}
 </style>
 </head>
 <body>
@@ -165,9 +245,14 @@
 <section class="perks"><ul class="trust" id="trust"></ul></section>
 <footer class="foot" id="foot"></footer>
 
-<button class="cart-bar" id="cartBar" type="button" hidden></button>
+<button class="cart-fab" id="cartBar" type="button" hidden></button>
 
 <div class="veil" id="veil"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle" aria-hidden="true">
+  <div class="s-head"><span class="grab" aria-hidden="true"></span><button class="x" id="closeSheet" type="button"></button></div>
+  <div class="s-body" id="sBody"></div>
+  <div class="s-foot" id="sFoot"></div>
+</section>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" aria-hidden="true">
   <div class="d-head"><h2 id="dTitle"></h2><button class="x" id="closeCart" type="button"></button></div>
   <div class="steps" id="steps" aria-hidden="true"></div>
@@ -202,25 +287,45 @@ const P = {
   x: '<path d="M6 6l12 12M18 6L6 18"/>'
 };
 const ic = (n, s = 20, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const STAR = '<path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z"/>';
+const starSvg = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${STAR}</svg>`;
+// Rangée de 5 étoiles (la note est arrondie à l'étoile la plus proche)
+const stars = (v, s = 14) => `<span class="stars" role="img" aria-label="${tt('ratingAria', { n: v })}">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= Math.round(v) ? '' : 'e'}">${starSvg(s)}</span>`).join('')}</span>`;
+const avgTxt = v => Number(v).toLocaleString(I.lang === 'ar' ? 'ar-u-nu-latn' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dDate = s => new Date(s).toLocaleDateString(I.lang === 'ar' ? 'ar-u-nu-latn' : 'fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const DEMO = [
-  {id:1,name:'Chemise en lin',category:'Vêtements',description:'Coupe droite, lin léger, idéale pour la chaleur.',price:900,image_url:''},
-  {id:2,name:'Sac bandoulière',category:'Accessoires',description:'Similicuir souple, fermeture zippée.',price:650,image_url:''},
-  {id:3,name:'Montre minimaliste',category:'Accessoires',description:'Cadran épuré, bracelet réglable.',price:1200,image_url:''},
-  {id:4,name:'Robe longue',category:'Vêtements',description:'Tissu fluide, plusieurs tailles disponibles.',price:1100,image_url:''},
-  {id:5,name:'Écouteurs sans fil',category:'Électronique',description:'Boîtier de charge, autonomie 20 h.',price:700,image_url:''}
+  {id:1,name:'Chemise en lin',category:'Vêtements',description:'Coupe droite, lin léger, idéale pour la chaleur.',price:900,image_url:'',stock:12,rating_avg:4.5,rating_count:2},
+  {id:2,name:'Sac bandoulière',category:'Accessoires',description:'Similicuir souple, fermeture zippée.',price:650,image_url:'',stock:0,rating_avg:0,rating_count:0},
+  {id:3,name:'Montre minimaliste',category:'Accessoires',description:'Cadran épuré, bracelet réglable.',price:1200,image_url:'',stock:3,rating_avg:5,rating_count:1},
+  {id:4,name:'Robe longue',category:'Vêtements',description:'Tissu fluide, plusieurs tailles disponibles.',price:1100,image_url:'',stock:null,rating_avg:0,rating_count:0},
+  {id:5,name:'Écouteurs sans fil',category:'Électronique',description:'Boîtier de charge, autonomie 20 h.',price:700,image_url:'',stock:1,rating_avg:0,rating_count:0}
 ];
+const DEMO_REVIEWS = {
+  1: [{id:1,author:'Aïcha',rating:5,comment:'Très beau tissu, taille parfaite. Livrée en 2 jours.',reply:'Merci Aïcha, à bientôt !',created_at:'2026-11-20T10:00:00Z'},
+      {id:2,author:'Moussa',rating:4,comment:'Bonne qualité, un peu grande.',reply:'',created_at:'2026-11-02T10:00:00Z'}],
+  3: [{id:3,author:'Sidi',rating:5,comment:'Élégante et légère.',reply:'',created_at:'2026-10-15T10:00:00Z'}]
+};
 
 const ALL = '__all';
-let products = [], filter = ALL, step = 'cart', order = null, payment = 'bankily', state = 'loading', lastFocus = null;
+let products = [], filter = ALL, step = 'cart', order = null, payment = 'bankily', state = 'loading', lastFocus = null, cartNotice = '';
+let sheetId = null, sheetQty = 1, sheetByNav = false, sheetFocus = null, rvOpen = false, rvErr = '', rvRating = 0;
+const reviews = {};          // avis chargés, par produit : { st: 'loading'|'ok'|'error', list: [] }
 const form = { nom: '', tel: '', adr: '' };
 if (!C.codEnabled) payment = 'bankily';
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('panier') || '{}') || {}; } catch (e) { cart = {}; }
 const save = () => { try { localStorage.setItem('panier', JSON.stringify(cart)); } catch (e) {} };
+const store = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
+const keep = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+let reviewed = store('avisDonnes', []);       // produits déjà notés depuis ce téléphone
 const prod = id => products.find(p => p.id == id);
 const total = () => Object.entries(cart).reduce((s, [id, q]) => s + (prod(id)?.price || 0) * q, 0);
 const nbItems = () => Object.values(cart).reduce((s, q) => s + q, 0);
+// Stock : null = illimité (plafonné à 99 par commande), 0 = épuisé
+const avail = p => p.stock == null ? 99 : Math.max(0, Math.min(99, p.stock));
+const soldOut = p => p.stock != null && p.stock <= 0;
+const isLow = p => p.stock != null && p.stock > 0 && p.stock <= 5;
 const tone = () => '';
 const pic = p => p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy">` : `<span aria-hidden="true">${esc(p.name.charAt(0).toUpperCase())}</span>`;
 
@@ -245,6 +350,7 @@ function renderStatic(){
   if (C.heroImage) { $('#hero').classList.add('has-img'); $('#hero').style.backgroundImage = `url("${encodeURI(C.heroImage)}")`; }
   $('#openCart').setAttribute('aria-label', tr('openCart'));
   $('#closeCart').innerHTML = ic('x', 22, 2.4); $('#closeCart').setAttribute('aria-label', tr('close'));
+  $('#closeSheet').innerHTML = ic('x', 22, 2.4); $('#closeSheet').setAttribute('aria-label', tr('close'));
   $('#demo').textContent = tr('demo'); $('#demo').hidden = !demo;
   $('#heroTitle').textContent = tr('heroTitle');
   $('#heroText').textContent = tr('heroText');
@@ -258,21 +364,30 @@ function renderStatic(){
   $('#foot').innerHTML = `<div class="foot-in"><span><span class="fname">${esc(shop)}</span> © ${new Date().getFullYear()}</span>
     ${C.whatsapp ? `<span>${tt('footerQ')} <a href="https://wa.me/${encodeURIComponent(C.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a></span>` : ''}</div>`;
 }
-function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); }
+function renderAll(){ renderStatic(); renderFilters(); renderGrid(); renderCart(); if (sheetId) renderSheet(); }
 
 /* ---------- Catalogue ---------- */
-async function load(){
-  state = 'loading'; renderGrid();
+async function load(quiet){
+  if (!quiet) { state = 'loading'; renderGrid(); }
   if (demo) products = DEMO;
   else {
-    const { data, error } = await sb.from('products').select('id,name,category,description,price,image_url').eq('active', true).order('id', { ascending: false });
+    const q = cols => sb.from('products').select(cols).eq('active', true).order('id', { ascending: false });
+    let { data, error } = await q('id,name,category,description,price,image_url,stock,rating_avg,rating_count');
+    // base pas encore mise à jour (sql/02_avis_stock.sql non lancé) : on affiche quand même les produits, sans stock ni notes
+    if (error && error.code === '42703') ({ data, error } = await q('id,name,category,description,price,image_url'));
     if (error) { state = 'error'; renderGrid(); return; }
     products = data || [];
   }
   state = 'ok';
-  // retire du panier les produits qui n'existent plus
-  Object.keys(cart).forEach(id => { if (!prod(id)) delete cart[id]; });
-  save(); renderFilters(); renderGrid(); renderCart();
+  // ajuste le panier : produits disparus ou épuisés retirés, quantités ramenées au stock disponible
+  let changed = false;
+  Object.keys(cart).forEach(id => {
+    const p = prod(id);
+    if (!p || soldOut(p)) { delete cart[id]; changed = true; }
+    else if (cart[id] > avail(p)) { cart[id] = avail(p); changed = true; }
+  });
+  save(); renderFilters(); renderGrid(); renderCart(); route();
+  return changed;
 }
 function renderFilters(){
   const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
@@ -296,33 +411,45 @@ function renderGrid(){
     $('#retry').onclick = load; return;
   }
   const list = products.filter(p => filter === ALL || p.category === filter);
-  grid.innerHTML = list.length ? list.map(p => `
+  grid.innerHTML = list.length ? list.map(p => { const id = esc(p.id), out = soldOut(p); return `
     <article class="card">
-      <div class="pic ${tone(p)}">${pic(p)}<span class="incart" data-q="${esc(p.id)}" hidden></span></div>
+      <a class="card-link" href="#p-${id}" data-open tabindex="-1" aria-hidden="true">
+        <div class="pic ${out ? 'out' : ''}">${pic(p)}<span class="incart" data-q="${id}" hidden></span>${out ? `<span class="sold">${tt('soldOut')}</span>` : ''}</div>
+      </a>
       <div class="card-body">
         ${p.category ? `<p class="cat" dir="auto">${esc(p.category)}</p>` : ''}
-        <h3 dir="auto">${esc(p.name)}</h3>
-        ${p.description ? `<p class="d" dir="auto">${esc(p.description)}</p>` : ''}
+        <h3 dir="auto"><a href="#p-${id}" data-open>${esc(p.name)}</a></h3>
+        ${p.rating_count ? `<span class="rate">${stars(p.rating_avg, 13)}<span>(${esc(p.rating_count)})</span></span>` : ''}
+        ${isLow(p) ? `<span class="low">${tt('lowStock', { n: p.stock })}</span>` : ''}
         <div class="price">${money(p.price)}</div>
       </div>
-      <button class="add" type="button" data-id="${esc(p.id)}">${ic('plus', 18, 2.6)}<span>${tt('addToCart')}</span></button>
-    </article>`).join('') : `<div class="none">${tt('noProducts')}</div>`;
+      <button class="add" type="button" data-id="${id}" ${out ? 'disabled' : ''}>${out ? `<span>${tt('soldOut')}</span>` : `${ic('plus', 18, 2.6)}<span>${tt('addToCart')}</span>`}</button>
+    </article>`; }).join('') : `<div class="none">${tt('noProducts')}</div>`;
   grid.querySelectorAll('.add').forEach(b => b.onclick = () => {
-    add(b.dataset.id, 1);
+    if (!add(b.dataset.id, 1)) return toast(tr('maxStock'));
     b.classList.add('done'); b.innerHTML = `${ic('check', 18, 2.6)}<span>${tt('added')}</span>`;
     clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('done'); b.innerHTML = `${ic('plus', 18, 2.6)}<span>${tt('addToCart')}</span>`; }, 1300);
-    const c = $('#count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+    bump();
     toast(tr('addedToast'));
   });
+  grid.querySelectorAll('[data-open]').forEach(a => a.onclick = () => { sheetByNav = true; });
   syncBadges();
 }
+function bump(){ ['#count', '#cartBar'].forEach(s => { const c = $(s); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump'); }); }
 function syncBadges(){
   document.querySelectorAll('[data-q]').forEach(el => {
     const q = cart[el.dataset.q] || 0;
     el.hidden = !q; el.textContent = q ? `${q} ${tr('inCart')}` : '';
   });
 }
-function add(id, d){ cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; if (cart[id] > 99) cart[id] = 99; save(); renderCart(); }
+// Ajoute (d > 0) ou retire (d < 0) au panier sans dépasser le stock. Renvoie false si rien n'a pu être ajouté.
+function add(id, d){
+  const p = prod(id); if (!p) return false;
+  const cur = cart[id] || 0, next = Math.min(cur + d, avail(p));
+  if (next <= 0) delete cart[id]; else cart[id] = next;
+  save(); renderCart(); if (sheetId) renderSheetFoot();
+  return d < 0 || next > cur;
+}
 
 /* ---------- Panier, formulaire, paiement ---------- */
 function renderCart(){
@@ -330,8 +457,12 @@ function renderCart(){
   $('#count').textContent = n;
   $('#cartTotal').innerHTML = money(total());
   const bar = $('#cartBar');
-  bar.hidden = !n || drawerOpen || state !== 'ok';
-  bar.innerHTML = `<span class="l"><span class="badge">${n}</span>${tt('seeCart')}</span><span class="amt">${money(total())}</span>`;
+  bar.hidden = drawerOpen || !!sheetId || state !== 'ok';
+  bar.classList.toggle('full', n > 0);
+  bar.setAttribute('aria-label', n ? `${tr('seeCart')} (${n})` : tr('openCart'));
+  bar.innerHTML = n
+    ? `<span class="l"><span class="fi">${ic('bag', 22)}<span class="badge">${n}</span></span><span>${tt('seeCart')}</span></span><span class="amt">${money(total())}</span>`
+    : `<span class="fi">${ic('bag', 22)}</span>`;
   syncBadges();
 
   const idx = { cart: 0, form: 1, pay: 2 }[step];
@@ -348,14 +479,14 @@ function renderCart(){
       return;
     }
     foot.hidden = false;
-    body.innerHTML = ids.map(id => { const p = prod(id), q = cart[id]; return `
+    body.innerHTML = (cartNotice ? `<div class="notice" role="alert">${esc(cartNotice)}</div>` : '') + ids.map(id => { const p = prod(id), q = cart[id]; return `
       <div class="line">
         <div class="pic ${tone(p)}">${pic(p)}</div>
         <div>
           <div class="line-top"><div><div class="nm" dir="auto">${esc(p.name)}</div><div class="unit">${money(p.price)}</div></div>
             <button class="rm" type="button" data-rm="${esc(id)}" aria-label="${tt('remove')} ${esc(p.name)}">${ic('trash', 20)}</button></div>
           <div class="line-bottom">
-            <div class="qty"><button type="button" data-d="-1" data-id="${esc(id)}" aria-label="${tt('less')}">&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${esc(id)}" aria-label="${tt('more')}">+</button></div>
+            <div class="qty"><button type="button" data-d="-1" data-id="${esc(id)}" aria-label="${tt('less')}">&minus;</button><span>${q}</span><button type="button" data-d="1" data-id="${esc(id)}" aria-label="${tt('more')}" ${q >= avail(p) ? 'disabled' : ''}>+</button></div>
             <span class="lt">${money(p.price * q)}</span>
           </div>
         </div>
@@ -364,7 +495,7 @@ function renderCart(){
       <button class="btn orange block" type="button" id="goForm">${tt('order')}</button>`;
     body.querySelectorAll('[data-d]').forEach(b => b.onclick = () => add(b.dataset.id, +b.dataset.d));
     body.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { delete cart[b.dataset.rm]; save(); renderCart(); });
-    $('#goForm').onclick = () => { step = 'form'; renderCart(); $('#dBody').scrollTop = 0; };
+    $('#goForm').onclick = () => { cartNotice = ''; step = 'form'; renderCart(); $('#dBody').scrollTop = 0; };
 
   } else if (step === 'form') {
     $('#dTitle').textContent = tr('yourInfo');
@@ -430,14 +561,169 @@ async function submit(){
   btn.disabled = true; btn.textContent = tr('sending'); err.textContent = '';
   let res;
   if (demo) {
+    if (items.some(i => prod(i.id).stock != null && prod(i.id).stock < i.qty)) return stockProblem();
+    items.forEach(i => { const p = prod(i.id); if (p.stock != null) p.stock -= i.qty; });
     res = { ref: 'CMD-DEMO01', total: total() };
   } else {
     const { data, error } = await sb.rpc('create_order', { p_name: nom, p_phone: tel, p_address: adr, p_payment: payment, p_items: items });
+    if (error && /STOCK_INSUFFISANT/.test(error.message || '')) return stockProblem();
     if (error) { err.textContent = tr('orderFailed'); btn.disabled = false; btn.textContent = tr('confirmOrder'); return; }
     res = data;
   }
   order = { ref: res.ref, total: res.total, nom, tel, adr, payment, items: Object.entries(cart).map(([id, qty]) => ({ name: prod(id).name, price: prod(id).price, qty })) };
   cart = {}; save(); form.nom = form.tel = form.adr = ''; step = 'pay'; renderCart(); $('#dBody').scrollTop = 0;
+  if (!demo) load(true); else renderGrid();      // met à jour les stocks affichés
+}
+// Quelqu'un a acheté avant le client : on recharge les stocks et on renvoie au panier ajusté
+async function stockProblem(){
+  await load(true);
+  cartNotice = tr('stockChanged'); step = 'cart'; renderCart(); $('#dBody').scrollTop = 0;
+}
+
+/* ---------- Fiche produit + avis ---------- */
+// L'adresse #p-12 ouvre la fiche du produit 12 : lien partageable, et le bouton « retour » du téléphone la ferme.
+function route(){
+  const m = location.hash.match(/^#p-(\d+)$/);
+  if (m && state === 'ok' && prod(m[1])) { if (sheetId != m[1]) openSheet(m[1]); }
+  else if (sheetId) { sheetByNav = false; hideSheet(); }
+}
+function openSheet(id){
+  if ($('#drawer').classList.contains('on')) closeCart();
+  sheetId = id; sheetQty = 1; rvOpen = false; rvErr = ''; rvRating = 0;
+  sheetFocus = document.activeElement;
+  const s = $('#sheet'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false'); $('#veil').classList.add('on');
+  document.body.style.overflow = 'hidden';
+  renderSheet(); $('#sBody').scrollTop = 0; renderCart();
+  setTimeout(() => $('#closeSheet').focus(), 50);
+  loadReviews(id);
+}
+function hideSheet(){
+  sheetId = null;
+  const s = $('#sheet'); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true');
+  if (!$('#drawer').classList.contains('on')) { $('#veil').classList.remove('on'); document.body.style.overflow = ''; }
+  renderCart();
+  if (sheetFocus && sheetFocus.focus) sheetFocus.focus();
+}
+function closeSheet(){
+  hideSheet();
+  if (sheetByNav) { sheetByNav = false; history.back(); }      // retire #p-.. de l'historique (le bouton retour reste cohérent)
+  else history.replaceState(null, '', location.pathname + location.search);
+}
+function renderSheet(){
+  const p = prod(sheetId); if (!p) return hideSheet();
+  const out = soldOut(p);
+  $('#sBody').innerHTML = `
+    <div class="pd">
+      <div class="pic ${out ? 'out' : ''}">${pic(p)}</div>
+      <div class="pd-info">
+        ${p.category ? `<p class="cat" dir="auto">${esc(p.category)}</p>` : ''}
+        <h2 id="sTitle" dir="auto">${esc(p.name)}</h2>
+        ${p.rating_count ? `<a class="rate big" href="#rv" id="toRv">${stars(p.rating_avg, 16)}<span>${esc(avgTxt(p.rating_avg))} · ${tt('reviewsN', { n: p.rating_count })}</span></a>` : ''}
+        <div class="pd-price">${money(p.price)}</div>
+        <p class="stock ${out ? 'out' : isLow(p) ? 'lo' : ''}">${tt(out ? 'soldOut' : isLow(p) ? 'lowStock' : 'inStock', { n: p.stock })}</p>
+        ${p.description ? `<p class="pd-desc" dir="auto">${esc(p.description)}</p>` : ''}
+      </div>
+    </div>
+    <section class="rv" id="rv" aria-labelledby="rvTitle"></section>`;
+  const to = $('#toRv'); if (to) to.onclick = e => { e.preventDefault(); $('#rv').scrollIntoView({ behavior: 'smooth' }); };
+  renderReviews(); renderSheetFoot();
+}
+function renderSheetFoot(){
+  const p = prod(sheetId); if (!p) return;
+  const inCart = cart[p.id] || 0, left = avail(p) - inCart, foot = $('#sFoot');
+  sheetQty = Math.max(1, Math.min(sheetQty, left));
+  let btn;
+  if (soldOut(p)) btn = `<button class="btn block" type="button" disabled>${tt('soldOut')}</button>`;
+  else if (left <= 0) btn = `<button class="btn block" type="button" disabled>${tt('allInCart')}</button>`;
+  else btn = `<div class="s-row">
+      <div class="qty" role="group" aria-label="${tt('qty')}"><button type="button" id="sqMinus" aria-label="${tt('less')}" ${sheetQty <= 1 ? 'disabled' : ''}>&minus;</button><span>${sheetQty}</span><button type="button" id="sqPlus" aria-label="${tt('more')}" ${sheetQty >= left ? 'disabled' : ''}>+</button></div>
+      <button class="btn" type="button" id="sAdd">${ic('plus', 18, 2.6)}${tt('addToCart')}</button></div>`;
+  foot.innerHTML = (inCart ? `<div class="s-note"><span>${tt('nInCart', { n: inCart })}</span><button class="linkbtn" type="button" id="sCart">${tt('seeCart')}</button></div>` : '') + btn;
+  const m = $('#sqMinus'), pl = $('#sqPlus'), a = $('#sAdd'), sc = $('#sCart');
+  if (m) m.onclick = () => { sheetQty--; renderSheetFoot(); };
+  if (pl) pl.onclick = () => { sheetQty++; renderSheetFoot(); };
+  if (a) a.onclick = () => { add(p.id, sheetQty); sheetQty = 1; renderSheetFoot(); bump(); toast(tr('addedToast')); };
+  if (sc) sc.onclick = () => { closeSheet(); openCart(); };
+}
+
+async function loadReviews(id){
+  if (reviews[id]?.st === 'ok') return renderReviews();
+  reviews[id] = { st: 'loading', list: [] }; renderReviews();
+  if (demo) { reviews[id] = { st: 'ok', list: DEMO_REVIEWS[id] || (DEMO_REVIEWS[id] = []) }; return renderReviews(); }
+  const { data, error } = await sb.from('reviews').select('id,author,rating,comment,reply,created_at').eq('product_id', id).order('created_at', { ascending: false }).limit(200);
+  reviews[id] = error ? { st: 'error', list: [] } : { st: 'ok', list: data || [] };
+  if (sheetId == id) renderReviews();
+}
+function renderReviews(){
+  const box = $('#rv'); if (!box) return;
+  const p = prod(sheetId), r = reviews[sheetId] || { st: 'loading', list: [] }, list = r.list;
+  const n = p.rating_count || 0, done = reviewed.includes(Number(p.id));
+  let html = `<h3 id="rvTitle">${tt('reviews')}${n ? ` (${esc(n)})` : ''}</h3>`;
+  if (n) {
+    const full = r.st === 'ok' && list.length === n;       // répartition affichée seulement si tous les avis sont chargés
+    html += `<div class="rv-sum"><div class="rv-avg"><b>${esc(avgTxt(p.rating_avg))}</b>${stars(p.rating_avg, 15)}<span>${tt('reviewsN', { n })}</span></div>
+      ${full ? `<div class="bars" aria-hidden="true">${[5, 4, 3, 2, 1].map(s => { const c = list.filter(x => x.rating === s).length; return `<div class="bar"><span>${s}</span><i><b style="width:${Math.round(c / n * 100)}%"></b></i><span>${c}</span></div>`; }).join('')}</div>` : '<div></div>'}</div>`;
+  }
+  if (done) html += `<div class="rv-done">${tt('alreadyReviewed')}</div>`;
+  else if (!rvOpen) html += `<button class="btn ghost block" type="button" id="rvWrite">${tt('writeReview')}</button>`;
+  else html += reviewForm();
+  if (r.st === 'loading') html += `<div class="skel" style="height:70px;margin-top:16px" aria-hidden="true"></div>`;
+  else if (r.st === 'error') html += `<p class="muted" style="margin-top:16px">${tt('reviewsLoadError')}</p>`;
+  else if (!list.length) html += `<p class="muted" style="margin-top:16px">${tt('noReviews')}</p>`;
+  else html += `<ul class="rv-list">${list.map(x => `<li class="rv-item">
+      <div class="rv-top"><span class="rv-who" dir="auto">${esc(x.author)}</span><span class="rv-date">${esc(dDate(x.created_at))}</span></div>
+      ${stars(x.rating, 14)}
+      ${x.comment ? `<p dir="auto">${esc(x.comment)}</p>` : ''}
+      ${x.reply ? `<div class="rv-reply"><strong>${tt('sellerReply')}</strong><span dir="auto">${esc(x.reply)}</span></div>` : ''}</li>`).join('')}</ul>`;
+  box.innerHTML = html;
+  const w = $('#rvWrite'); if (w) w.onclick = () => { rvOpen = true; renderReviews(); setTimeout(() => { const f = $('#rt1'); if (f) f.focus(); }, 30); };
+  if (rvOpen && !done) bindReviewForm();
+}
+function reviewForm(){
+  const name = store('avisNom', '');
+  return `<form class="rv-form" id="rvForm" novalidate>
+    <fieldset class="pick-wrap"><legend class="lbl">${tt('yourRating')}</legend>
+      <div class="pick"><div class="pick-stars">${[1, 2, 3, 4, 5].map(n => `<input class="sr" type="radio" name="rt" id="rt${n}" value="${n}" ${rvRating === n ? 'checked' : ''}><label for="rt${n}" title="${tt('star' + n)}" data-n="${n}">${starSvg(30)}<span class="sr">${tt('star' + n)}</span></label>`).join('')}</div>
+      <span class="pick-txt" id="rtTxt" aria-live="polite"></span></div></fieldset>
+    <label class="lbl" for="rvName">${tt('yourName')}</label><input id="rvName" maxlength="60" autocomplete="given-name" value="${esc(name)}">
+    <label class="lbl" for="rvText">${tt('yourComment')}</label><textarea id="rvText" rows="3" maxlength="600" placeholder="${tt('commentPh')}"></textarea>
+    <input class="hp" id="rvWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="err" id="rvErr" role="alert">${esc(rvErr)}</div>
+    <button class="btn block" id="rvSend">${tt('publish')}</button>
+  </form>`;
+}
+function bindReviewForm(){
+  const labels = [...document.querySelectorAll('.pick-stars label')];
+  const paint = v => { labels.forEach(l => l.classList.toggle('on', +l.dataset.n <= v)); $('#rtTxt').textContent = v ? tr('star' + v) : ''; };
+  paint(rvRating);
+  document.querySelectorAll('[name=rt]').forEach(r => r.onchange = () => { rvRating = +r.value; paint(rvRating); });
+  labels.forEach(l => { l.onmouseenter = () => paint(+l.dataset.n); l.onmouseleave = () => paint(rvRating); });
+  $('#rvForm').onsubmit = sendReview;
+}
+async function sendReview(e){
+  e.preventDefault();
+  const p = prod(sheetId), err = $('#rvErr'), btn = $('#rvSend');
+  const author = $('#rvName').value.trim(), comment = $('#rvText').value.trim();
+  if ($('#rvWeb').value) return;                                   // robot
+  if (!rvRating) { err.textContent = tr('pickRating'); return; }
+  if (!author) { err.textContent = tr('nameNeeded'); $('#rvName').focus(); return; }
+  keep('avisNom', author);
+  btn.disabled = true; btn.textContent = tr('publishing'); err.textContent = '';
+  let row;
+  if (demo) row = { id: Date.now(), created_at: new Date().toISOString() };
+  else {
+    const { data, error } = await sb.rpc('add_review', { p_product: Number(p.id), p_author: author, p_rating: rvRating, p_comment: comment });
+    if (error) { rvErr = ''; err.textContent = tr('reviewFailed'); btn.disabled = false; btn.textContent = tr('publish'); return; }
+    row = data;
+  }
+  const r = reviews[p.id] || (reviews[p.id] = { st: 'ok', list: [] });
+  r.list.unshift({ id: row.id, author, rating: rvRating, comment, reply: '', created_at: row.created_at });
+  // met à jour la note affichée sans recharger
+  const n = (p.rating_count || 0) + 1;
+  p.rating_avg = Math.round((((p.rating_avg || 0) * (n - 1) + rvRating) / n) * 10) / 10; p.rating_count = n;
+  reviewed.push(Number(p.id)); keep('avisDonnes', reviewed);
+  rvOpen = false; rvRating = 0;
+  renderSheet(); renderGrid(); toast(tr('reviewThanks'));
 }
 
 function openCart(){
@@ -453,9 +739,14 @@ function closeCart(){
   if (lastFocus && lastFocus.focus) lastFocus.focus();
 }
 $('#openCart').onclick = openCart; $('#cartBar').onclick = openCart;
-$('#closeCart').onclick = closeCart; $('#veil').onclick = closeCart;
+$('#closeCart').onclick = closeCart; $('#closeSheet').onclick = closeSheet;
+$('#veil').onclick = () => sheetId ? closeSheet() : closeCart();
 $('#langBtn').onclick = () => { document.querySelectorAll('.toast').forEach(t => t.remove()); I.toggle(); renderAll(); };
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#drawer').classList.contains('on')) closeCart(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (sheetId) closeSheet(); else if ($('#drawer').classList.contains('on')) closeCart();
+});
+window.addEventListener('hashchange', route);
 renderAll();
 load();
 </script>

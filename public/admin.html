@@ -23,8 +23,10 @@
 .login h1{font-size:22px}
 .login p.muted{margin-top:4px;font-size:15px}
 .login .btn{margin-top:16px}
-.seg{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px}
-.seg-b{min-height:46px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;font-weight:500;padding:0 14px;display:flex;align-items:center;gap:8px;color:var(--muted)}
+.seg{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg-b{flex:none;min-height:46px;border:0;border-bottom:2px solid transparent;background:none;font-weight:500;padding:0 14px;display:flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
+@media (max-width:420px){.seg-b{padding:0 10px;gap:6px}.seg-b svg{display:none}}
 .seg-b[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
 .dot{background:var(--ink);color:#fff;border-radius:999px;font-size:12px;min-width:20px;height:20px;padding:0 6px;display:inline-grid;place-items:center}
 .stats{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
@@ -59,10 +61,10 @@
 .pform{display:grid;grid-template-columns:1fr;gap:0 16px}
 .pform h2{font-size:18px;grid-column:1/-1}
 .a-photo{order:4}.a-desc{order:5}.a-vis{order:6}
+.hint{font-size:13px;color:var(--muted);margin-top:6px}
 @media (min-width:720px){
-  .pform{grid-template-columns:200px 1fr 1fr;grid-template-areas:"t t t" "photo name name" "photo price cat" "desc desc desc" "vis vis vis"}
-  .pform h2{grid-area:t}.a-name{grid-area:name}.a-price{grid-area:price}.a-cat{grid-area:cat}.a-photo{grid-area:photo}.a-desc{grid-area:desc}.a-vis{grid-area:vis}
-  .a-photo .photo{height:calc(100% - 42px);min-height:180px}
+  .pform{grid-template-columns:200px 1fr 1fr;grid-template-areas:"t t t" "photo name name" "photo price stock" "photo cat cat" "desc desc desc" "vis vis vis"}
+  .pform h2{grid-area:t}.a-name{grid-area:name}.a-price{grid-area:price}.a-stock{grid-area:stock}.a-cat{grid-area:cat}.a-photo{grid-area:photo}.a-desc{grid-area:desc}.a-vis{grid-area:vis}  .a-photo .photo{height:calc(100% - 42px);min-height:180px}
 }
 .photo{position:relative;display:grid;place-items:center;height:170px;border:1px dashed #c9c8c1;border-radius:var(--r);background:var(--subtle);overflow:hidden;cursor:pointer;text-align:center;color:var(--muted)}
 .photo:hover{border-color:var(--ink)}
@@ -89,6 +91,30 @@
 .pacts{display:flex;gap:8px}
 @media (max-width:560px){.prow{grid-template-columns:56px 1fr}.pacts{grid-column:1/-1}.pacts .btn.ghost{flex:1}}
 .list-title{font-size:18px;margin:28px 0 12px}
+/* Stock */
+.pill.out{background:var(--danger-soft);color:var(--danger)}
+.pill.lo{background:#fff4e5;color:#8a4b08}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:4px}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:var(--r);background:#fff}
+.qty button{width:36px;height:34px;border:0;background:none;font-size:18px;display:grid;place-items:center}
+.qty button:disabled{opacity:.3;cursor:not-allowed}
+.qty span{min-width:30px;text-align:center;font-weight:600;font-size:14px}
+.alert{display:flex;gap:10px;align-items:flex-start;background:#fff4e5;color:#8a4b08;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:14px}
+.alert b{display:block;font-weight:600}
+.alert.bad{background:var(--danger-soft);color:var(--danger)}
+/* Étoiles et avis */
+.stars{display:inline-flex;gap:1px;color:#e3a008;vertical-align:middle}
+.stars .e{color:#dcdbd5}
+.rate{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--muted)}
+.rv-text{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+.rv-prod{font-weight:600;overflow-wrap:anywhere}
+.rv-reply{margin-top:10px;background:var(--subtle);border-radius:var(--r);padding:10px 12px;font-size:14px}
+.rv-reply strong{display:block;font-size:13px;color:var(--accent);margin-bottom:2px}
+.rv-acts{display:flex;gap:8px;margin-top:12px}
+.rv-acts .btn.ghost{flex:1}
+@media (min-width:560px){.rv-acts .btn.ghost{flex:none}}
+.rv-form textarea{min-height:80px}
+.rv-form .f-acts{margin-top:8px}
 </style>
 </head>
 <body>
@@ -129,11 +155,19 @@ const P = {
   camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   logout: '<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M9.5 16.5L5 12l4.5-4.5"/><path d="M5 12h11"/>',
   store: '<path d="M4.5 10v10h15V10"/><path d="M3 9.5L5 4h14l2 5.5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-5h4v5"/>',
-  pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
+  pencil: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  star: '<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',
+  alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4"/><path d="M12 17.2v.1"/>',
+  reply: '<path d="M9.5 7L4.5 12l5 5"/><path d="M4.5 12H14a5.5 5.5 0 0 1 5.5 5.5V19"/>'
 };
 const ic = (n, s = 20, w = 2.2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+const starSvg = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.8-4.6 4.4 1.2 6.3L12 17l-5.7 3.1 1.2-6.3-4.6-4.4 6.3-.8z"/></svg>`;
+const stars = (v, s = 14) => `<span class="stars" role="img" aria-label="${esc(v)} / 5">${[1, 2, 3, 4, 5].map(i => `<span class="${i <= Math.round(v) ? '' : 'e'}">${starSvg(s)}</span>`).join('')}</span>`;
+const avgTxt = v => Number(v).toLocaleString(I.lang === 'ar' ? 'ar-u-nu-latn' : 'fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const soldOut = p => p.stock != null && p.stock <= 0;
+const isLow = p => p.stock != null && p.stock > 0 && p.stock <= 5;
 
-let view = sb ? 'loading' : 'unconfigured', tab = 'orders', products = [], orders = [], statusFilter = 'toutes';
+let view = sb ? 'loading' : 'unconfigured', tab = 'orders', products = [], orders = [], reviews = [], statusFilter = 'toutes', replying = null;
 let editing = null, newImage = null, newImageUrl = null, loginErr = '', loginEmail = '';
 
 function toast(msg){
@@ -196,20 +230,22 @@ async function enter(){
   const { data: isAdmin, error } = await sb.rpc('is_admin');
   if (error || isAdmin !== true) { loginErr = 'noAccess'; view = 'login'; await sb.auth.signOut(); render(); return; }
   loginErr = '';
-  await Promise.all([loadProducts(), loadOrders()]);
+  await Promise.all([loadProducts(), loadOrders(), loadReviews()]);
   view = 'app'; render();
 }
 async function loadProducts(){ const { data } = await sb.from('products').select('*').order('id', { ascending: false }); products = data || []; }
 async function loadOrders(){ const { data } = await sb.from('orders').select('*, order_items(name,price,qty)').order('id', { ascending: false }).limit(500); orders = data || []; }
+async function loadReviews(){ const { data } = await sb.from('reviews').select('id,product_id,author,rating,comment,reply,created_at').order('created_at', { ascending: false }).limit(300); reviews = data || []; }
 
 function shell(keep){
-  const nNew = orders.filter(o => o.status === 'nouvelle').length;
+  const nNew = orders.filter(o => o.status === 'nouvelle').length, nOut = products.filter(p => p.active && soldOut(p)).length;
   app.innerHTML = `<div class="seg" role="tablist">
       <button class="seg-b" type="button" role="tab" data-t="orders" aria-selected="${tab === 'orders'}">${ic('box')}${tt('tabOrders')}${nNew ? `<span class="dot">${nNew}</span>` : ''}</button>
-      <button class="seg-b" type="button" role="tab" data-t="products" aria-selected="${tab === 'products'}">${ic('tag')}${tt('tabProducts')}</button>
+      <button class="seg-b" type="button" role="tab" data-t="products" aria-selected="${tab === 'products'}">${ic('tag')}${tt('tabProducts')}${nOut ? `<span class="dot" style="background:var(--danger)">${nOut}</span>` : ''}</button>
+      <button class="seg-b" type="button" role="tab" data-t="reviews" aria-selected="${tab === 'reviews'}">${ic('star')}${tt('tabReviews')}${reviews.length ? `<span class="dot" style="background:var(--subtle);color:var(--ink)">${reviews.length}</span>` : ''}</button>
     </div><div id="view" role="tabpanel"></div>`;
-  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (tab === b.dataset.t) return; tab = b.dataset.t; editing = null; shell(); });
-  tab === 'orders' ? ordersView() : productsView(keep);
+  document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (tab === b.dataset.t) return; tab = b.dataset.t; editing = null; replying = null; shell(); });
+  if (tab === 'orders') ordersView(); else if (tab === 'products') productsView(keep); else reviewsView();
 }
 
 /* ---------------- Commandes ---------------- */
@@ -229,21 +265,22 @@ function ordersView(){
     </div>
     <div style="margin-top:8px">${list.length ? list.map(orderCard).join('') : `<div class="empty-box">${tt('noOrders')}</div>`}</div>`;
   document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { statusFilter = b.dataset.f; ordersView(); });
-  $('#refresh').onclick = async () => { await loadOrders(); shell(); toast(tr('refreshed')); };
+  $('#refresh').onclick = async () => { await Promise.all([loadOrders(), loadProducts(), loadReviews()]); shell(); toast(tr('refreshed')); };
   document.querySelectorAll('[data-st]').forEach(s => s.onchange = () => setStatus(s.dataset.st, s.value));
   document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => { b.disabled = true; setStatus(b.dataset.next, b.dataset.s); });
   document.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
     if (!confirm(tr('confirmDelOrder'))) return;
     const { error } = await sb.from('orders').delete().eq('id', b.dataset.del);
     if (error) return toast(tr('error'));
-    await loadOrders(); shell(); toast(tr('orderDeleted'));
+    await Promise.all([loadOrders(), loadProducts()]); shell(); toast(tr('orderDeleted'));
   });
 }
 async function setStatus(id, status){
   if (!STATUTS.includes(status)) return;
   const { error } = await sb.from('orders').update({ status }).eq('id', id);
   if (error) { toast(tr('error')); return shell(); }
-  await loadOrders(); shell(); toast(tr('statusUpdated'));
+  // une annulation remet les articles en stock (fait par la base) : on recharge aussi les produits
+  await Promise.all([loadOrders(), loadProducts()]); shell(); toast(tr('statusUpdated'));
 }
 function waNumber(raw){
   let d = String(raw).replace(/\D/g, '').replace(/^00/, '');
@@ -274,16 +311,25 @@ function orderCard(o){
 }
 
 /* ---------------- Produits ---------------- */
+function stockBadge(x){
+  if (x.stock == null) return `<span class="pill">${tt('stockUnlimited')}</span>`;
+  if (soldOut(x)) return `<span class="pill out">${tt('soldOut')}</span>`;
+  return `<span class="pill ${isLow(x) ? 'lo' : ''}">${tt('stockN', { n: x.stock })}</span>`;
+}
 function productsView(keep){
-  let p = editing || { id: null, name: '', category: '', description: '', price: '', image_url: '', active: true };
-  if (keep && $('#pf')) p = { ...p, name: $('#pn').value, price: $('#pp').value, category: $('#pc').value, description: $('#pd').value, active: $('#pa').checked };
+  let p = editing || { id: null, name: '', category: '', description: '', price: '', image_url: '', active: true, stock: null };
+  if (keep && $('#pf')) p = { ...p, name: $('#pn').value, price: $('#pp').value, stock: $('#ps').value, category: $('#pc').value, description: $('#pd').value, active: $('#pa').checked };
   else { if (newImageUrl) URL.revokeObjectURL(newImageUrl); newImage = null; newImageUrl = null; }
   const src = newImageUrl || p.image_url;
-  $('#view').innerHTML = `
+  const nOut = products.filter(x => x.active && soldOut(x)).length, nLow = products.filter(x => x.active && isLow(x)).length;
+  const alert = nOut || nLow ? `<div class="alert ${nOut ? 'bad' : ''}" role="status">${ic('alert', 20)}<div><b>${[nOut ? tt('alertSoldOut', { n: nOut }) : '', nLow ? tt('alertLow', { n: nLow }) : ''].filter(Boolean).join(' · ')}</b>${tt('restockHint')}</div></div>` : '';
+  $('#view').innerHTML = alert + `
     <form class="card pform" id="pf">
       <h2>${tt(p.id ? 'editProduct' : 'addProduct')}</h2>
       <div class="a-name"><label class="lbl" for="pn">${tt('pName')}</label><input id="pn" value="${esc(p.name)}" maxlength="120" required></div>
       <div class="a-price"><label class="lbl" for="pp">${tt('pPrice', { cur: C.currency })}</label><input id="pp" type="number" inputmode="numeric" min="0" step="1" value="${esc(p.price)}" required></div>
+      <div class="a-stock"><label class="lbl" for="ps">${tt('pStock')}</label><input id="ps" type="number" inputmode="numeric" min="0" step="1" value="${esc(p.stock ?? '')}" placeholder="${tt('pStockPh')}" aria-describedby="psHint">
+        <p class="hint" id="psHint">${tt('pStockHint')}</p></div>
       <div class="a-cat"><label class="lbl" for="pc">${tt('pCategory')}</label><input id="pc" value="${esc(p.category)}" maxlength="60" placeholder="${tt('pCategoryPh')}" list="cats">
         <datalist id="cats">${[...new Set(products.map(x => x.category).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('')}</datalist></div>
       <div class="a-photo"><span class="lbl">${tt('pPhoto')}</span>
@@ -304,7 +350,10 @@ function productsView(keep){
     ${products.length ? products.map(x => `<div class="card prow ${x.active ? '' : 'off'}">
       <div class="pic tone-${Math.abs(parseInt(x.id, 10) || 0) % 5}">${x.image_url ? `<img src="${esc(x.image_url)}" alt="" loading="lazy">` : `<span aria-hidden="true">${esc(x.name.charAt(0).toUpperCase())}</span>`}</div>
       <div><h3><bdi>${esc(x.name)}</bdi> ${x.active ? '' : `<span class="pill">${tt('hiddenPill')}</span>`}</h3>
-        <div class="muted small" dir="auto">${esc(x.category)}</div><div class="pr">${money(x.price)}</div></div>
+        <div class="muted small" dir="auto">${esc(x.category)}</div><div class="pr">${money(x.price)}</div>
+        <div class="pmeta">${stockBadge(x)}
+          ${x.stock != null ? `<span class="qty" role="group" aria-label="${tt('pStock')} ${esc(x.name)}"><button type="button" data-sd="-1" data-id="${esc(x.id)}" aria-label="−1" ${x.stock <= 0 ? 'disabled' : ''}>&minus;</button><span>${esc(x.stock)}</span><button type="button" data-sd="1" data-id="${esc(x.id)}" aria-label="+1">+</button></span>` : ''}
+          ${x.rating_count ? `<span class="rate">${stars(x.rating_avg, 13)} ${esc(avgTxt(x.rating_avg))} (${esc(x.rating_count)})</span>` : ''}</div></div>
       <div class="pacts"><button class="btn ghost small" type="button" data-edit="${esc(x.id)}">${ic('pencil', 18)}${tt('edit')}</button>
         <button class="btn danger small sq" type="button" data-rm="${esc(x.id)}" aria-label="${tt('del')} ${esc(x.name)}" title="${tt('del')}">${ic('trash')}</button></div></div>`).join('')
       : `<div class="empty-box">${tt('noProductsAdmin')}</div>`}`;
@@ -321,6 +370,56 @@ function productsView(keep){
   const c = $('#pcancel'); if (c) c.onclick = () => { editing = null; productsView(); };
   document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => { editing = products.find(x => x.id == b.dataset.edit); productsView(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
   document.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => removeProduct(b.dataset.rm));
+  document.querySelectorAll('[data-sd]').forEach(b => b.onclick = () => bumpStock(b.dataset.id, +b.dataset.sd, b));
+}
+// Boutons − / + de la liste : ajustement rapide du stock (ex. réception d'un arrivage)
+async function bumpStock(id, d, btn){
+  const x = products.find(p => p.id == id); if (!x || x.stock == null) return;
+  const stock = Math.max(0, x.stock + d);
+  btn.disabled = true;
+  const { error } = await sb.from('products').update({ stock }).eq('id', id);
+  if (error) { btn.disabled = false; return toast(tr('error')); }
+  x.stock = stock; productsView(true); toast(tr('stockUpdated'));
+}
+
+/* ---------------- Avis ---------------- */
+function reviewsView(){
+  const n = reviews.length, avg = n ? reviews.reduce((s, r) => s + r.rating, 0) / n : 0;
+  const pname = id => { const p = products.find(x => x.id == id); return p ? p.name : tr('unknownProduct'); };
+  $('#view').innerHTML = `
+    <div class="stats" style="grid-template-columns:1fr 1fr">
+      <div class="stat"><div><span class="l">${tt('avgRating')}</span><b>${n ? esc(avgTxt(avg)) + ' / 5' : '–'}</b></div></div>
+      <div class="stat"><div><span class="l">${tt('reviewsCount')}</span><b>${n}</b></div></div>
+    </div>
+    <div class="row-head"><h2>${tt('tabReviews')}</h2><button class="btn ghost small" type="button" id="refresh">${ic('refresh', 18)}${tt('refresh')}</button></div>
+    ${n ? reviews.map(r => { const id = esc(r.id); return `<article class="card">
+      <div class="o-head"><div><div class="rv-prod" dir="auto">${esc(pname(r.product_id))}</div>
+        <div class="muted small"><bdi>${esc(r.author)}</bdi> · ${esc(dt(r.created_at))}</div></div>${stars(r.rating, 16)}</div>
+      ${r.comment ? `<p class="rv-text" dir="auto">${esc(r.comment)}</p>` : ''}
+      ${replying == r.id ? `<form class="rv-form" data-rf="${id}"><label class="lbl" for="rp${id}">${tt('yourReply')}</label>
+          <textarea id="rp${id}" maxlength="600" placeholder="${tt('replyPh')}">${esc(r.reply)}</textarea>
+          <div class="f-acts"><button class="btn small">${tt('sendReply')}</button><button type="button" class="btn ghost small" data-rc>${tt('cancel')}</button></div></form>`
+        : `${r.reply ? `<div class="rv-reply"><strong>${tt('yourReply')}</strong><span dir="auto">${esc(r.reply)}</span></div>` : ''}
+          <div class="rv-acts"><button class="btn ghost small" type="button" data-rp="${id}">${ic('reply', 18)}${tt(r.reply ? 'editReply' : 'reply')}</button>
+          <button class="btn danger small sq" type="button" data-rdel="${id}" aria-label="${tt('del')}" title="${tt('del')}">${ic('trash')}</button></div>`}
+    </article>`; }).join('') : `<div class="empty-box">${tt('noReviewsAdmin')}</div>`}`;
+  $('#refresh').onclick = async () => { await Promise.all([loadReviews(), loadProducts()]); shell(); toast(tr('refreshed')); };
+  document.querySelectorAll('[data-rp]').forEach(b => b.onclick = () => { replying = b.dataset.rp; reviewsView(); const t = $('#rp' + replying); if (t) t.focus(); });
+  document.querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { replying = null; reviewsView(); });
+  document.querySelectorAll('[data-rf]').forEach(f => f.onsubmit = async e => {
+    e.preventDefault();
+    const id = f.dataset.rf, reply = $('#rp' + id).value.trim(), btn = f.querySelector('.btn');
+    btn.disabled = true;
+    const { error } = await sb.from('reviews').update({ reply }).eq('id', id);
+    if (error) { btn.disabled = false; return toast(tr('error')); }
+    reviews.find(r => r.id == id).reply = reply; replying = null; reviewsView(); toast(tr('replySaved'));
+  });
+  document.querySelectorAll('[data-rdel]').forEach(b => b.onclick = async () => {
+    if (!confirm(tr('confirmDelReview'))) return;
+    const { error } = await sb.from('reviews').delete().eq('id', b.dataset.rdel);
+    if (error) return toast(tr('error'));
+    await Promise.all([loadReviews(), loadProducts()]); shell(); toast(tr('reviewDeleted'));
+  });
 }
 function resize(file){
   return new Promise((res, rej) => {
@@ -346,8 +445,9 @@ async function saveProduct(e){
       image_url = sb.storage.from('products').getPublicUrl(name).data.publicUrl;
     }
     const oldImage = newImage && editing && editing.image_url ? editing.image_url : null;
-    const row = { name: $('#pn').value.trim(), price: Math.floor(Number($('#pp').value)), category: $('#pc').value.trim(), description: $('#pd').value.trim(), active: $('#pa').checked, image_url };
-    if (!row.name || !(row.price >= 0)) throw new Error(tr('required'));
+    const sv = $('#ps').value.trim(), stock = sv === '' ? null : Math.max(0, Math.floor(Number(sv)));
+    const row = { name: $('#pn').value.trim(), price: Math.floor(Number($('#pp').value)), stock, category: $('#pc').value.trim(), description: $('#pd').value.trim(), active: $('#pa').checked, image_url };
+    if (!row.name || !(row.price >= 0) || Number.isNaN(stock)) throw new Error(tr('required'));
     const r = editing ? await sb.from('products').update(row).eq('id', editing.id) : await sb.from('products').insert(row);
     if (r.error) throw r.error;
     if (oldImage) await sb.storage.from('products').remove([oldImage.split('/').pop()]);

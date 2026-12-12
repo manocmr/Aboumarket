@@ -65,6 +65,25 @@
       waHello: 'Bonjour, voici ma commande {ref}.', waName: 'Nom', waPhone: 'Téléphone', waAddress: 'Adresse',
       waTotal: 'Total', waPayment: 'Paiement', waBankily: 'Bankily (je joins la capture du paiement)', waCod: 'à la livraison',
       footerQ: 'Une question ? Écrivez-nous sur', footerPay: 'Paiement Bankily ou à la livraison',
+      // stock
+      soldOut: 'Épuisé', inStock: 'En stock',
+      lowStock: plurielFr("Plus qu'un seul en stock !", 'Plus que {n} en stock'),
+      maxStock: 'Stock maximum atteint pour cet article',
+      allInCart: 'Tout le stock est déjà dans votre panier',
+      nInCart: '{n} dans votre panier', qty: 'Quantité',
+      stockChanged: "Un article vient d'être acheté par un autre client : il n'en reste plus assez. Votre panier a été ajusté, vérifiez-le puis commandez.",
+      // avis
+      reviews: 'Avis clients', reviewsN: plurielFr('{n} avis', '{n} avis'), ratingAria: 'Note : {n} sur 5',
+      noReviews: 'Aucun avis pour le moment. Soyez le premier à donner le vôtre !',
+      reviewsLoadError: 'Impossible de charger les avis.',
+      writeReview: 'Donner mon avis', yourRating: 'Votre note',
+      star1: 'Très décevant', star2: 'Décevant', star3: 'Correct', star4: 'Bien', star5: 'Excellent',
+      yourName: 'Votre prénom', yourComment: 'Votre commentaire (facultatif)', commentPh: 'Qualité, taille, livraison…',
+      publish: 'Publier mon avis', publishing: 'Publication…',
+      pickRating: 'Choisissez une note de 1 à 5 étoiles.', nameNeeded: 'Indiquez votre prénom.',
+      reviewThanks: 'Merci ! Votre avis est publié.', reviewFailed: "L'avis n'a pas pu être publié. Réessayez dans quelques minutes.",
+      alreadyReviewed: 'Merci, vous avez donné votre avis sur ce produit.',
+      sellerReply: 'Réponse du vendeur',
 
       // ---------- Espace vendeur ----------
       adminTitle: 'Espace vendeur', adminDoc: 'Espace vendeur · {shop}',
@@ -91,7 +110,20 @@
       noProductsAdmin: 'Aucun produit pour le moment. Ajoutez le premier ci-dessus.',
       badImage: 'Image illisible.', required: 'Nom et prix requis.', errPrefix: 'Erreur : ',
       productSaved: 'Produit enregistré', productDeleted: 'Produit supprimé',
-      confirmDelProduct: 'Supprimer « {name} » ? Les anciennes commandes sont conservées.'
+      confirmDelProduct: 'Supprimer « {name} » ? Les anciennes commandes sont conservées.',
+      // stock (vendeur)
+      pStock: 'Quantité en stock', pStockPh: 'Illimité',
+      pStockHint: 'Laissez vide si vous ne comptez pas le stock. À 0, le produit affiche « Épuisé ». Le stock baisse tout seul à chaque commande et remonte si vous annulez la commande.',
+      stockN: 'Stock : {n}', stockUnlimited: 'Stock illimité', stockUpdated: 'Stock mis à jour',
+      alertSoldOut: plurielFr('{n} produit épuisé', '{n} produits épuisés'),
+      alertLow: plurielFr('{n} bientôt épuisé', '{n} bientôt épuisés'),
+      restockHint: 'Pensez à réapprovisionner : les clients voient « Épuisé ».',
+      // avis (vendeur)
+      tabReviews: 'Avis', noReviewsAdmin: 'Aucun avis pour le moment.',
+      reply: 'Répondre', editReply: 'Modifier la réponse', replyPh: 'Votre réponse, visible par tous les clients…',
+      sendReply: 'Publier la réponse', replySaved: 'Réponse publiée', yourReply: 'Votre réponse',
+      confirmDelReview: 'Supprimer cet avis ?', reviewDeleted: 'Avis supprimé',
+      avgRating: 'Note moyenne', reviewsCount: 'Avis reçus', unknownProduct: 'Produit supprimé'
     },
 
     ar: {
@@ -148,6 +180,25 @@
       waHello: 'السلام عليكم، هذا طلبي {ref}.', waName: 'الاسم', waPhone: 'الهاتف', waAddress: 'العنوان',
       waTotal: 'المجموع', waPayment: 'الدفع', waBankily: 'بنكيلي (أرفق لقطة شاشة الدفع)', waCod: 'عند الاستلام',
       footerQ: 'عندكم سؤال؟ راسلونا عبر', footerPay: 'الدفع عبر بنكيلي أو عند الاستلام',
+      // المخزون
+      soldOut: 'نفدت الكمية', inStock: 'متوفر',
+      lowStock: plurielAr('بقيت قطعة واحدة فقط!', 'بقيت قطعتان فقط', 'بقيت {n} قطع فقط', 'بقيت {n} قطعة فقط'),
+      maxStock: 'وصلتم إلى الكمية المتوفرة من هذا المنتج',
+      allInCart: 'كل الكمية المتوفرة موجودة في سلتكم',
+      nInCart: '{n} في سلتكم', qty: 'الكمية',
+      stockChanged: 'اشترى زبون آخر هذا المنتج للتو ولم تعد الكمية كافية. تم تعديل سلتكم، راجعوها ثم أكدوا الطلب.',
+      // الآراء
+      reviews: 'آراء الزبائن', reviewsN: plurielAr('رأي واحد', 'رأيان', '{n} آراء', '{n} رأيًا'), ratingAria: 'التقييم: {n} من 5',
+      noReviews: 'لا توجد آراء بعد. كونوا أول من يقيّم هذا المنتج!',
+      reviewsLoadError: 'تعذر تحميل الآراء.',
+      writeReview: 'أضف رأيك', yourRating: 'تقييمكم',
+      star1: 'مخيب جدًا', star2: 'مخيب', star3: 'مقبول', star4: 'جيد', star5: 'ممتاز',
+      yourName: 'الاسم', yourComment: 'تعليقكم (اختياري)', commentPh: 'الجودة، المقاس، التوصيل…',
+      publish: 'نشر رأيي', publishing: 'جارٍ النشر…',
+      pickRating: 'اختاروا تقييمًا من 1 إلى 5 نجوم.', nameNeeded: 'أدخلوا اسمكم.',
+      reviewThanks: 'شكرًا! تم نشر رأيكم.', reviewFailed: 'تعذر نشر الرأي. أعيدوا المحاولة بعد دقائق.',
+      alreadyReviewed: 'شكرًا، لقد قيّمتم هذا المنتج.',
+      sellerReply: 'رد البائع',
 
       // ---------- لوحة البائع ----------
       adminTitle: 'لوحة البائع', adminDoc: 'لوحة البائع · {shop}',
@@ -174,7 +225,20 @@
       noProductsAdmin: 'لا توجد منتجات حاليًا. أضيفوا أول منتج في الأعلى.',
       badImage: 'تعذر قراءة الصورة.', required: 'الاسم والسعر مطلوبان.', errPrefix: 'خطأ: ',
       productSaved: 'تم حفظ المنتج', productDeleted: 'تم حذف المنتج',
-      confirmDelProduct: 'حذف «{name}»؟ ستبقى الطلبات القديمة محفوظة.'
+      confirmDelProduct: 'حذف «{name}»؟ ستبقى الطلبات القديمة محفوظة.',
+      // المخزون (البائع)
+      pStock: 'الكمية المتوفرة', pStockPh: 'غير محدودة',
+      pStockHint: 'اتركوا الخانة فارغة إذا كنتم لا تحسبون المخزون. عند 0 يظهر المنتج «نفدت الكمية». تنقص الكمية تلقائيًا مع كل طلب وتعود إذا ألغيتم الطلب.',
+      stockN: 'المخزون: {n}', stockUnlimited: 'مخزون غير محدود', stockUpdated: 'تم تحديث المخزون',
+      alertSoldOut: plurielAr('منتج واحد نفد', 'منتجان نفدا', '{n} منتجات نفدت', '{n} منتجًا نفد'),
+      alertLow: plurielAr('منتج واحد على وشك النفاد', 'منتجان على وشك النفاد', '{n} منتجات على وشك النفاد', '{n} منتجًا على وشك النفاد'),
+      restockHint: 'فكروا في تجديد المخزون: الزبائن يرون «نفدت الكمية».',
+      // الآراء (البائع)
+      tabReviews: 'الآراء', noReviewsAdmin: 'لا توجد آراء حاليًا.',
+      reply: 'رد', editReply: 'تعديل الرد', replyPh: 'ردكم، يظهر لكل الزبائن…',
+      sendReply: 'نشر الرد', replySaved: 'تم نشر الرد', yourReply: 'ردكم',
+      confirmDelReview: 'حذف هذا الرأي؟', reviewDeleted: 'تم حذف الرأي',
+      avgRating: 'متوسط التقييم', reviewsCount: 'الآراء', unknownProduct: 'منتج محذوف'
     }
   };
 

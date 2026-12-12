@@ -17,7 +17,8 @@ Double-clique sur `public/index.html`. Les produits sont des exemples et aucune 
 2. **Authentication > Providers > Email** : désactive **Allow new users to sign up** (important, sinon n'importe qui peut créer un compte).
 3. **Authentication > Users > Add user** : email + mot de passe fort de ton pote, coche **Auto confirm user**.
 4. Ouvre `sql/schema.sql`, remplace `EMAIL_DE_TON_POTE` par cet email exact, puis colle tout le script dans **SQL Editor** et clique **Run**.
-5. **Project Settings > API** : copie le **Project URL** et la clé **anon public**.
+5. Colle ensuite `sql/02_avis_stock.sql` dans **SQL Editor** et clique **Run** (avis clients + gestion du stock). Ce script peut être relancé sans risque.
+6. **Project Settings > API** : copie le **Project URL** et la clé **anon public**.
    Ne mets jamais la clé `service_role` dans le site.
 
 ## 3. Configurer
@@ -39,6 +40,14 @@ Dans le dossier `public`, lance `python3 -m http.server 8000` (ou l'extension Li
 3. Build command : vide. Build output directory : `public`. Deploy.
 4. Tu obtiens une adresse `xxx.pages.dev` en HTTPS. Un nom de domaine perso peut s'ajouter plus tard.
 5. Chaque modification poussée sur GitHub redéploie le site.
+
+## Stock et avis : comment ça marche
+- **Stock** : dans l'espace vendeur, champ « Quantité en stock ». Vide = illimité. À 0, le produit affiche « Épuisé » et ne peut plus être commandé. Sous 5, les clients voient « Plus que N en stock ».
+- Le stock baisse automatiquement à chaque commande. Si deux clients veulent le dernier article en même temps, seul le premier passe ; l'autre voit son panier ajusté.
+- Commande passée en **Annulée** (ou commande **Nouvelle** supprimée) : les articles reviennent en stock tout seuls.
+- Boutons − / + dans la liste des produits pour ajuster vite après un arrivage.
+- **Avis** : sur la fiche d'un produit, tout visiteur peut mettre une note (1 à 5 étoiles), son prénom et un commentaire. L'avis est publié directement. Le vendeur peut répondre ou supprimer un avis dans l'onglet **Avis**.
+- Chaque produit a son lien partageable (`votre-site/#p-12`), qui ouvre directement sa fiche.
 
 ## Sécurité : à retenir
 - Les clients ne peuvent QUE lire les produits actifs et créer une commande via `create_order()`. Le total est recalculé par la base.
